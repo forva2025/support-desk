@@ -1,0 +1,1 @@
+export const accent="#254da0",description="Claim tickets, monitor business-hour deadlines and review SLA breaches.",metrics=[{"name":"Tickets","path":"cases.tickets"},{"name":"Response clocks","path":"deadlines.clocks"},{"name":"Closures","path":"deadlines.holidays"}]

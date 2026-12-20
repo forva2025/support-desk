@@ -1,0 +1,27 @@
+[Unit]
+Description=Support desk operator gateway
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=180
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=support-desk
+Group=support-desk
+WorkingDirectory=/opt/support-desk
+EnvironmentFile=/etc/support-desk/runtime.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node core/start.js
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
